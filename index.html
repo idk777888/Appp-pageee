@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanvi App</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+}
+
+.title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.content {
+  display: none;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.small {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+  opacity: 0.7;
+}
+
+/* FINAL SCREEN */
+.final-screen {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* TEXT ANIMATION */
+.big-text {
+  font-size: 26px;
+  animation: bounce 0.8s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: scale(1);}
+  to { transform: scale(1.12);}
+}
+
+.sub-text {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* EMOJIS */
+.emoji {
+  position: absolute;
+  font-size: 26px;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:1;}
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0;}
+}
+
+/* SHAKE */
+.shake {
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background: pink;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">Shanvi v1.0 💖</div>
+
+  <div class="card" onclick="toggle(this)">
+    🫶 Mood Status
+    <div class="content">
+      currently: a little mad 😤 <br>
+      but still cute (unfortunately)
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    ⭐ Importance Level
+    <div class="content">
+      extremely high (annoying atp)
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    🧠 Random Facts
+    <div class="content">
+      • acts tough but is actually soft <br>
+      • gets mad fast but forgives fast (hopefully 😭) <br>
+      • makes everything feel nicer <br>
+      • lowkey my favorite person
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    🔧 Recommended Action
+    <div class="content">
+      • be nice to her <br>
+      • don’t argue <br>
+      • fix mood immediately
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    ⚠️ Warning
+    <div class="content">
+      ignoring her = bad idea <br>
+      making her smile = highly recommended
+    </div>
+  </div>
+
+  <div class="card" onclick="toggle(this)">
+    💬 System Note
+    <div class="content">
+      things feel better when she’s not mad 💖
+    </div>
+  </div>
+
+  <div class="card" onclick="finale()">
+    🎇 Run Final Apology
+  </div>
+
+  <div class="small">ok bye don’t stay mad for too long 😌</div>
+</div>
+
+<script>
+function toggle(element) {
+  let content = element.querySelector(".content");
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+function finale() {
+  document.body.innerHTML = `
+  <div class="final-screen shake">
+    <h1 class="big-text">
+      I AM REALLYYYYYYYY SORRRYYYYYYYY SHANVIIIII MAMMMMM 😭💖
+    </h1>
+
+    <p class="sub-text">
+      please mujhe maaffff kar djiyeeee 🥺🙏
+    </p>
+
+    <button onclick="forgive()">forgive idiot 😌</button>
+  </div>
+  `;
+
+  spawn("🌸", 30, 3);
+  spawn("🎆", 25, 2);
+  spawn("🎊", 20, 2.5);
+}
+
+function spawn(emoji, count, speed) {
+  for (let i = 0; i < count; i++) {
+    let e = document.createElement("div");
+    e.innerHTML = emoji;
+    e.className = "emoji";
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (speed + Math.random()*2) + "s";
+    document.body.appendChild(e);
+  }
+}
+
+function forgive() {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e8,#ffeaf4);
+    font-family:Poppins;
+    text-align:center;
+    padding:20px;
+  ">
+    <h1 style="font-size:26px;">yayyyy 😭💖</h1>
+
+    <p style="font-size:18px; margin-top:15px;">
+      system updated successfully  
+      <br><br>
+      Shanvi is officially not mad anymore 😌✨
+    </p>
+
+    <p style="margin-top:25px; font-size:14px; opacity:0.7;">
+      thank you for your kindness 🫶
+    </p>
+  </div>
+  `;
+}
+</script>
+
+</body>
+  </html>
